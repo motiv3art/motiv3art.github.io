@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- "Ad Soyad" yazan her yeri gerçek ad veya mahlasla değiştir. -->
+  <title>Ad Soyad | 2D/3D Çizim ve Animasyon</title>
+  <meta name="description" content="Ad Soyad'ın 2D çizim, 3D Blender ve animasyon çalışmalarından oluşan portföyü.">
+  <meta name="theme-color" content="#070812">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ad Soyad | 2D/3D Çizim ve Animasyon">
+  <meta property="og:description" content="2D çizim, 3D Blender ve animasyon çalışmaları.">
+  <!-- Paylaşım görseli: site yayına girince adresi düzeltip yorumdan çıkar.
+       Burada göreceli yol çalışmaz; tam adres ve JPG/PNG gerekir.
+  <meta property="og:image" content="https://KULLANICI.github.io/REPO/assets/images/paylasim.jpg">
+  -->
+
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <!-- Kayıtlı tema ilk çizimden önce uygulanır; sayfa açılırken renk sıçramaz -->
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "aurora"; } catch (e) {}</script>
+</head>
+<body>
+
+  <!-- Arka plan: aurora lekeleri, ışık parçacıkları, fareyi izleyen hale -->
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><canvas id="dust"></canvas><div id="spot"></div></div>
+
+  <!-- İki dilli metinler: lang="tr" ve lang="en" çiftlerinin ikisini de düzenle. -->
+
+  <header class="top wrap">
+    <nav>
+      <a href="#eserler"><span lang="tr">Eserler</span><span lang="en">Works</span></a>
+      <a href="#hakkinda"><span lang="tr">Hakkında</span><span lang="en">About</span></a>
+      <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="themes" role="group" aria-label="Tema / Theme">
+      <button type="button" data-set-theme="aurora" aria-pressed="true"><i data-theme="aurora" aria-hidden="true"></i><span class="sr-only" lang="tr">Aurora</span><span class="sr-only" lang="en">Aurora</span></button>
+      <button type="button" data-set-theme="emerald" aria-pressed="false"><i data-theme="emerald" aria-hidden="true"></i><span class="sr-only" lang="tr">Zümrüt</span><span class="sr-only" lang="en">Emerald</span></button>
+      <button type="button" data-set-theme="ember" aria-pressed="false"><i data-theme="ember" aria-hidden="true"></i><span class="sr-only" lang="tr">Kor</span><span class="sr-only" lang="en">Ember</span></button>
+    </div>
+    <div class="langs" role="group" aria-label="Dil / Language">
+      <button type="button" data-set-lang="tr" aria-pressed="true" aria-label="Türkçe"><span>TR</span></button>
+      <button type="button" data-set-lang="en" aria-pressed="false" aria-label="English"><span>EN</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1>Ad Soyad</h1>
+        <p>
+          <span lang="tr">2D/3D Çizim ve Animasyon</span>
+          <span lang="en">2D/3D Illustration and Animation</span>
+        </p>
+      </div>
+      <!-- İçeriği works.js içindeki SHOWREEL'den gelir. -->
+      <div id="showreel" hidden></div>
+    </section>
+
+    <!-- Kayan şerit: satır ekle, sil veya değiştir. Tekrarı script.js yapar. -->
+    <div class="marquee">
+      <ul id="marquee">
+        <li><span lang="tr">2D Animasyon</span><span lang="en">2D Animation</span></li>
+        <li>Blender 3D</li>
+        <li><span lang="tr">Karakter Tasarımı</span><span lang="en">Character Design</span></li>
+        <li><span lang="tr">Konsept Sanat</span><span lang="en">Concept Art</span></li>
+        <li>Krita</li>
+        <li><span lang="tr">İllüstrasyon</span><span lang="en">Illustration</span></li>
+        <li>Photoshop</li>
+      </ul>
+    </div>
+
+    <section class="wrap" id="eserler">
+      <h2 class="sr-only"><span lang="tr">Eserler</span><span lang="en">Works</span></h2>
+      <div class="filters" id="filters" role="group" aria-label="Kategori / Category"></div>
+      <!-- İçeriği works.js içindeki WORKS'ten gelir. -->
+      <div class="grid" id="grid"></div>
+      <noscript><p>Galeriyi görmek için tarayıcında JavaScript'i etkinleştir.</p></noscript>
+    </section>
+
+    <section class="about wrap" id="hakkinda">
+      <h2><span lang="tr">Hakkında</span><span lang="en">About</span></h2>
+      <div>
+        <p lang="tr">Buraya kısa biyografi gelecek: nerede yaşıyor, ne zamandır çiziyor, en çok ne üzerinde çalışmayı seviyor. İki üç cümle yeterli.</p>
+        <p lang="en">A short bio goes here: where they live, how long they have been drawing, what they most enjoy working on. Two or three sentences are enough.</p>
+        <h3><span lang="tr">Kullandığı programlar</span><span lang="en">Software</span></h3>
+        <ul class="tools">
+          <li>Blender</li>
+          <li>Krita</li>
+          <li>Photoshop</li>
+          <li>DaVinci Resolve</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about wrap" id="iletisim">
+      <h2><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
+      <div>
+        <!-- Bağlantıları değiştir; kullanılmayan satırı sil. -->
+        <a class="mail" href="mailto:ornek@example.com">ornek@example.com</a>
+        <ul class="links">
+          <li><a href="https://www.artstation.com/KULLANICI_ADI" target="_blank" rel="noopener">ArtStation</a></li>
+          <li><a href="https://www.instagram.com/KULLANICI_ADI" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@KULLANICI_ADI" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">© <span id="year">2026</span> Ad Soyad</footer>
+
+  <dialog id="lightbox" aria-labelledby="lb-title">
+    <div class="lb-stage" id="lb-stage"></div>
+    <div class="lb-info">
+      <h2 id="lb-title" tabindex="-1"></h2>
+      <p class="lb-meta" id="lb-meta"></p>
+      <p id="lb-desc"></p>
+      <a id="lb-link" target="_blank" rel="noopener" hidden></a>
+    </div>
+    <div class="lb-nav">
+      <button type="button" id="lb-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="lb-count"></span>
+      <button type="button" id="lb-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <button type="button" id="lb-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <script src="./works.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

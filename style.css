@@ -1,9 +1,13 @@
-/* Renkler: her temada --glow-a/b/c "R G B" biçimindedir; arka plan ışıkları,
-   parçacıklar, kart parlaması, menü çizgisi ve aktif filtre bunlardan türer.
-   Temalar :root bloğunun hemen altında. Arka planı kısmak için --aurora
-   değerini küçült (1 = şimdiki parlaklık). */
+/* Renkler: --glow-a/b/c "R G B" biçimindedir (zümrüt yeşili, cyan, buz mavisi).
+   Arka plan ışıkları, parçacıklar, kart parlaması, menü çizgisi ve aktif filtre
+   bunlardan türer. Arka planı kısmak için --aurora değerini küçült
+   (1 = şimdiki parlaklık). */
 :root {
   color-scheme: dark;
+  --bg: #031217; --surface: #12282e; --muted: #bfd2d6; --glass-bg: 4 24 30;
+  --accent: #4ff0b4;
+  --glow-a: 22 214 138; --glow-b: 0 158 196; --glow-c: 84 168 240; --spot: 120 240 205;
+  --title: #fff 5%, #c4ffea 34%, #35e6a4 66%, #7fd4ff 100%;
   --aurora: 1;
   --text: #f5f3f7;
   --glass: rgb(255 255 255 / .06);
@@ -11,27 +15,6 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --row: 320px; /* galeride bir sıranın yaklaşık yüksekliği */
   --pad: clamp(16px, 4vw, 56px);
-}
-
-/* ---------- Temalar ----------
-   Menüdeki renk düğmeleri de rengini buradan alır. */
-:root, [data-theme="aurora"] { /* mavi, mor, kehribar */
-  --bg: #070812; --surface: #1b1d2b; --muted: #bab9c9; --glass-bg: 10 12 26;
-  --accent: #ffb454;
-  --glow-a: 255 158 52; --glow-b: 46 120 255; --glow-c: 158 72 255; --spot: 255 150 190;
-  --title: #fff 5%, #ffd796 38%, #ff9f43 68%, #c58bff 100%;
-}
-[data-theme="emerald"] { /* zümrüt yeşili, cyan, buz mavisi */
-  --bg: #031217; --surface: #12282e; --muted: #bfd2d6; --glass-bg: 4 24 30;
-  --accent: #4ff0b4;
-  --glow-a: 22 214 138; --glow-b: 0 158 196; --glow-c: 84 168 240; --spot: 120 240 205;
-  --title: #fff 5%, #c4ffea 34%, #35e6a4 66%, #7fd4ff 100%;
-}
-[data-theme="ember"] { /* kızıl, mercan, sıcak altın */
-  --bg: #110b0a; --surface: #2a1d1a; --muted: #d3c3bd; --glass-bg: 26 14 12;
-  --accent: #ff9166;
-  --glow-a: 255 176 64; --glow-b: 214 30 44; --glow-c: 255 88 62; --spot: 255 190 110;
-  --title: #fff 5%, #ffe0a3 34%, #ffab3d 64%, #ff5a45 100%;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -116,23 +99,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .top.scrolled::before, .top.scrolled::after { opacity: 1; }
 .top.scrolled a, .top.scrolled button { color: var(--text); }
-.top nav { display: flex; gap: clamp(9px, 3vw, 32px); margin-right: auto; }
+.top nav { display: flex; gap: clamp(16px, 3vw, 32px); }
 .top a { color: var(--muted); text-decoration: none; padding-block: 10px; }
 .langs { display: flex; }
 .langs button { color: var(--muted); padding: 10px 8px; transition: color .2s; }
 .langs button:last-child { margin-right: -8px; }
 .top a:hover, .langs button:hover, .langs [aria-pressed="true"] { color: var(--text); }
-
-/* Tema düğmeleri: her biri kendi temasının renklerini gösterir */
-.themes { display: flex; }
-.themes button { position: relative; display: grid; place-items: center; width: 32px; height: 44px; }
-.themes i {
-  width: 16px; height: 16px; border-radius: 50%; transition: transform .25s var(--ease), box-shadow .25s;
-  background: conic-gradient(from 210deg, rgb(var(--glow-a)), rgb(var(--glow-c)), rgb(var(--glow-b)), rgb(var(--glow-a)));
-}
-.themes button:hover i { transform: scale(1.2); }
-.themes [aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text), 0 0 16px 4px rgb(var(--glow-a) / .6); }
-.themes button:focus-visible { outline-offset: -2px; }
 
 /* Soldan açılan vurgu çizgisi: menü ve dil */
 .top nav a, .langs button span { position: relative; }
@@ -300,10 +272,6 @@ dialog button svg { width: 24px; height: 24px; fill: none; stroke: currentColor;
   :root { --row: 180px; }
   .hero, .about { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-top: 32px; }
-  .top { gap: 8px; font-size: .9rem; }
-  .themes button { width: 25px; }
-  .langs button { padding-inline: 6px; }
-  .langs button:last-child { margin-right: -6px; }
   .filters { gap: 8px 3px; }
   .filters button { padding: 8px 10px; font-size: .9rem; }
   .marquee { padding-block: 12px; }
@@ -318,8 +286,6 @@ dialog button svg { width: 24px; height: 24px; fill: none; stroke: currentColor;
   .lb-nav { grid-column: 1; justify-content: space-between; margin: 0; padding: 4px calc(var(--pad) - 10px) 10px; }
   #lb-close { top: 10px; right: calc(var(--pad) - 10px); }
 }
-
-@media (max-width: 350px) { .top { font-size: .78rem; } }
 
 /* Yatay tutulan telefon: bilgi yanda kalsın, görsele yükseklik kalsın */
 @media (max-width: 1000px) and (max-height: 480px) and (orientation: landscape) {

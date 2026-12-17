@@ -299,32 +299,6 @@ try { saved = localStorage.getItem("lang"); } catch { /* aynı */ }
 $("year").textContent = new Date().getFullYear();
 setLang(saved === "en" ? "en" : "tr");
 
-/* ---------- Tema ----------
-   Renkler style.css içindeki [data-theme="..."] bloklarında. */
-
-const themeButtons = [...document.querySelectorAll("[data-set-theme]")];
-
-function setTheme(name) {
-  const root = document.documentElement;
-  root.dataset.theme = name;
-  for (const button of themeButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.setTheme === name));
-  }
-  // Mobil tarayıcının adres çubuğu da temaya uysun
-  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
-}
-
-for (const button of themeButtons) {
-  button.addEventListener("click", () => {
-    setTheme(button.dataset.setTheme);
-    try { localStorage.setItem("theme", button.dataset.setTheme); } catch { /* depolama kapalıysa sorun değil */ }
-  });
-}
-
-let savedTheme = null;
-try { savedTheme = localStorage.getItem("theme"); } catch { /* aynı */ }
-setTheme(themeButtons.some((button) => button.dataset.setTheme === savedTheme) ? savedTheme : "aurora");
-
 /* ---------- Görsel efektler ----------
    Galeri ve lightbox'tan bağımsızdır; bu blok silinse de site çalışır. */
 (() => {
@@ -347,8 +321,8 @@ setTheme(themeButtons.some((button) => button.dataset.setTheme === savedTheme) ?
   // Işık parçacıkları: parlak nokta bir kez çizilir, sonra kopyalanır
   const canvas = $("dust");
   const ctx = canvas.getContext("2d");
-  const makeSprites = () => ["--glow-a", "--glow-b", "--glow-c"].map((name) => {
-    // Temanın rengini beyaza doğru aç: koyu tonlar da ışık gibi görünsün
+  const sprites = ["--glow-a", "--glow-b", "--glow-c"].map((name) => {
+    // CSS'teki rengi beyaza doğru aç: koyu tonlar da ışık gibi görünsün
     const rgb = getComputedStyle(root).getPropertyValue(name).trim().split(/\s+/)
       .map((v) => Math.round(Number(v) + (255 - v) * 0.35)).join(",");
     const sprite = el("canvas", { width: 32, height: 32 });
@@ -362,8 +336,6 @@ setTheme(themeButtons.some((button) => button.dataset.setTheme === savedTheme) ?
     g.fillRect(0, 0, 32, 32);
     return sprite;
   });
-  let sprites = makeSprites();
-  let theme = root.dataset.theme;
   const dust = Array.from({ length: mouse.matches ? 80 : 32 }, (_, i) => ({
     x: Math.random(), y: Math.random(),
     size: 6 + Math.random() ** 2 * 16,
@@ -434,14 +406,7 @@ setTheme(themeButtons.some((button) => button.dataset.setTheme === savedTheme) ?
   }
 
   window.addEventListener("resize", resize);
-  new MutationObserver(() => {
-    if (root.dataset.theme !== theme) {
-      theme = root.dataset.theme;
-      sprites = makeSprites();
-      draw(clock); // döngü durmuşsa (hareketi azalt) da renk güncellensin
-    }
-    update();
-  }).observe(root, { attributeFilter: ["class", "data-theme"] });
+  new MutationObserver(update).observe(root, { attributeFilter: ["class"] });
   reduced.addEventListener("change", update);
   resize();
   update();
